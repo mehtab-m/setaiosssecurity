@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import CtaBand from '@/components/CtaBand'
+import HeroGraphic from '@/components/HeroGraphic'
+import Icon from '@/components/Icon'
 import { CASE, CLIENT_GROUPS, FACTS, FOUNDER, HUBS, SERVICES } from '@/lib/content'
 
 export default function HomePage() {
@@ -9,7 +11,9 @@ export default function HomePage() {
         <div className="wrap hero__in">
           <div className="hero__copy">
             <p className="eyebrow">Executive protection · New York and worldwide</p>
-            <h1 id="hero-title">Protection that is planned before you arrive.</h1>
+            <h1 id="hero-title">
+              Protection that is planned <span className="hl">before you arrive.</span>
+            </h1>
             <p className="lead">
               Storm Security 300 protects artists, executives, dignitaries and families on tour, at events and at
               home. We advance every route, brief every agency and send people who will represent you well.
@@ -18,26 +22,30 @@ export default function HomePage() {
               <Link href="/contact" className="btn btn--primary">
                 Request a consultation
               </Link>
-              <Link href="/services" className="btn btn--outline">
+              <Link href="/services" className="btn btn--ghost">
                 View services
               </Link>
             </div>
+            <p className="hero__note">Led by founder {FOUNDER}, executive protection specialist.</p>
           </div>
 
-          <aside className="facts" aria-labelledby="facts-title">
-            <h2 id="facts-title" className="facts__title">
-              At a glance
-            </h2>
-            <dl>
-              {FACTS.map((f) => (
-                <div key={f.term}>
-                  <dt>{f.term}</dt>
-                  <dd>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="facts__note">Led by founder {FOUNDER}, executive protection specialist.</p>
-          </aside>
+          <HeroGraphic />
+        </div>
+      </section>
+
+      <section className="stats-wrap" aria-labelledby="facts-title">
+        <div className="wrap">
+          <h2 id="facts-title" className="sr-only">
+            At a glance
+          </h2>
+          <dl className="stats">
+            {FACTS.map((f) => (
+              <div key={f.term}>
+                <dt>{f.term}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -56,8 +64,11 @@ export default function HomePage() {
           <ol className="service-grid">
             {SERVICES.map((s, i) => (
               <li key={s.id} className="service-card">
-                <span className="service-card__num" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
+                <span className="service-card__top" aria-hidden="true">
+                  <span className="icon-tile">
+                    <Icon name={s.id} />
+                  </span>
+                  <span className="service-card__num">{String(i + 1).padStart(2, '0')}</span>
                 </span>
                 <h3>
                   <Link href={`/services#${s.id}`}>{s.title}</Link>

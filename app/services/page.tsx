@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import PageIntro from '@/components/PageIntro'
 import CtaBand from '@/components/CtaBand'
+import Icon from '@/components/Icon'
 import { SERVICES } from '@/lib/content'
 
 export const metadata: Metadata = {
@@ -18,21 +19,14 @@ export default function ServicesPage() {
         lead="Every assignment is planned around the principal, the place and the people involved. These are the six kinds of work we do."
       />
 
-      <div className="wrap with-aside">
-        <aside className="toc" aria-labelledby="toc-title">
-          <h2 id="toc-title">On this page</h2>
-          <ol>
-            {SERVICES.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>{s.title}</a>
-              </li>
-            ))}
-          </ol>
-        </aside>
-
-        <div className="service-list">
+      <div className="wrap service-list">
           {SERVICES.map((s, i) => (
             <section key={s.id} id={s.id} className="service-item" aria-labelledby={`${s.id}-title`}>
+              <div className="service-item__media" aria-hidden="true">
+                <Icon name={s.id} size={64} />
+                <span>{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <div className="service-item__body">
               <p className="service-item__num">Service {String(i + 1).padStart(2, '0')}</p>
               <h2 id={`${s.id}-title`}>{s.title}</h2>
               <p className="service-item__summary">{s.summary}</p>
@@ -43,9 +37,9 @@ export default function ServicesPage() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
+              </div>
             </section>
           ))}
-        </div>
       </div>
 
       <CtaBand />

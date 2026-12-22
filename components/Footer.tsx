@@ -9,6 +9,9 @@ export default function Footer() {
         <div className="site-footer__brand">
           <Mark inverse />
           <p>Executive protection, tour and event security. Consistency, honesty and relationships.</p>
+          <Link href="/contact" className="btn btn--accent btn--sm">
+            Request a consultation
+          </Link>
         </div>
 
         <div>
